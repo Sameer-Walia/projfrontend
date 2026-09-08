@@ -6,7 +6,8 @@ import { userContext } from "../App";
 import ReCAPTCHA from "react-google-recaptcha";
 
 
-function ContactUs() {
+function ContactUs()
+{
 
     const [uname, setuname] = useState();
     const [phone, setphone] = useState();
@@ -20,7 +21,7 @@ function ContactUs() {
     function onChange(value) 
     {
         console.log("Captcha value:", value);
-        if(value===null || value==="")
+        if (value === null || value === "")
         {
             sethcaptcha(false)
         }
@@ -33,25 +34,25 @@ function ContactUs() {
     async function onsend(e) 
     {
         e.preventDefault()
-        
-        if(hcaptcha===true)
+
+        if (hcaptcha === true)
         {
-            const data = {uname , phone, email , message }
+            const data = { uname, phone, email, message }
             try 
             {
                 setloading(true);
-                const resp = await axios.post(`${process.env.REACT_APP_APIURL}/api/ContactUs` , data)
+                const resp = await axios.post(`${process.env.REACT_APP_APIURL}/api/ContactUs`, data)
                 if (resp.data.statuscode === 0) 
                 {
                     toast.warning("Error sending message , try again");
                 }
                 else if (resp.data.statuscode === 1) 
                 {
-                    toast.success("Message submitted successfully. We will revert back in 24 hours")  
-                    setuname("") 
-                    setphone("") 
-                    setemail("") 
-                    setmessage("") 
+                    toast.success("Message submitted successfully. We will revert back in 24 hours")
+                    setuname("")
+                    setphone("")
+                    setemail("")
+                    setmessage("")
                 }
                 else 
                 {
@@ -73,7 +74,8 @@ function ContactUs() {
         }
     }
 
-    useEffect(() => {
+    useEffect(() =>
+    {
         if (sessionStorage.getItem("userdata") === null) 
         {
             navi("/login")
@@ -81,7 +83,8 @@ function ContactUs() {
         }
     }, [])
 
-    useEffect(() => {
+    useEffect(() =>
+    {
         document.title = "Contact Us";
     }, []);
 
@@ -127,32 +130,31 @@ function ContactUs() {
 
                         <form name="contactform" onSubmit={onsend} >
                             <span class="input input--ichiro">
-                                <input class="input__field input__field--ichiro" type="text" id="input-25" name="Name" placeholder=" " required onChange={(e)=>setuname(e.target.value)} value={uname} />
+                                <input class="input__field input__field--ichiro" type="text" id="input-25" name="Name" placeholder=" " required onChange={(e) => setuname(e.target.value)} value={uname} />
                                 <label class="input__label input__label--ichiro" for="input-25">
                                     <span class="input__label-content input__label-content--ichiro">Your Name</span>
                                 </label>
                             </span>
-                             <span class="input input--ichiro">
-                                <input class="input__field input__field--ichiro" type="tel" id="input-27" name="Number" placeholder=" " required onChange={(e)=>setphone(e.target.value)} value={phone} maxlength="10" minlength="10" />
+                            <span class="input input--ichiro">
+                                <input class="input__field input__field--ichiro" type="tel" id="input-27" name="Number" placeholder=" " required onChange={(e) => setphone(e.target.value)} value={phone} maxlength="10" minlength="10" />
                                 <label class="input__label input__label--ichiro" for="input-27">
                                     <span class="input__label-content input__label-content--ichiro">Your Phone Number</span>
                                 </label>
                             </span>
                             <span class="input input--ichiro">
-                                <input class="input__field input__field--ichiro" type="email" id="input-26" name="Email" placeholder=" " required onChange={(e)=>setemail(e.target.value)} value={email}/>
+                                <input class="input__field input__field--ichiro" type="email" id="input-26" name="Email" placeholder=" " required onChange={(e) => setemail(e.target.value)} value={email} />
                                 <label class="input__label input__label--ichiro" for="input-26">
                                     <span class="input__label-content input__label-content--ichiro">Your Email</span>
                                 </label>
                             </span>
-                            <textarea name="Message" value={message} placeholder="Your message here..." required onChange={(e)=>setmessage(e.target.value)}></textarea>
+                            <textarea name="Message" value={message} placeholder="Your message here..." required onChange={(e) => setmessage(e.target.value)}></textarea>
 
-                            <ReCAPTCHA  sitekey="6LfERsgrAAAAALuRJGrIb-al3osvxot0jCNfyLgU" onChange={onChange}/>
-                            
+                            <ReCAPTCHA sitekey="6LfERsgrAAAAALuRJGrIb-al3osvxot0jCNfyLgU" onChange={onChange} />
                             {
-                                loading? 
-                                <div className="loader-container">
-                                    <img src="images/loader.gif" alt="loader" className="loader" />
-                                </div>:<input type="submit" value="Submit"   />
+                                loading ?
+                                    <div className="loader-container">
+                                        <img src="images/loader.gif" alt="loader" className="loader" />
+                                    </div> : <input type="submit" value="Submit" />
                             }
                         </form>
                     </div>

@@ -4,7 +4,8 @@ import { useContext, useState } from "react";
 import { toast } from "react-toastify";
 import axios from "axios";
 
-function AdminHeader() {
+function AdminHeader()
+{
     const { udata, setudata } = useContext(userContext);
     const [sterm, setsterm] = useState();
 
@@ -14,7 +15,7 @@ function AdminHeader() {
     {
         setudata(null);
         sessionStorage.clear();
-        const resp = await axios.post(`${process.env.REACT_APP_APIURL}/api/logout` , {} , {withCredentials:true})
+        const resp = await axios.post(`${process.env.REACT_APP_APIURL}/api/logout`, {}, { withCredentials: true })
         navi("/login")
         toast.info("You have successfully logged out");
     }
@@ -44,6 +45,7 @@ function AdminHeader() {
                                 <>
                                     <ul>
                                         <li><Link to="/signup">Create Account</Link></li>
+                                        <li><Link to="/nothanks">Resend Email</Link></li>
                                         <li><Link to="/login" >Login</Link></li>
                                     </ul>
                                 </> :
@@ -57,14 +59,14 @@ function AdminHeader() {
 
                     </div>
                     <div className="product_list_header">
-                            {
-                                udata !== null ?
-                                    <>
-                                        <form className="last">
-                                            <Link to="/showcart"><button className="w3view-cart" type="submit" name="submit" value=""><i className="fa fa-cart-arrow-down" aria-hidden="true"></i></button></Link>
-                                        </form>
-                                    </> : null
-                            }
+                        {
+                            udata !== null ?
+                                <>
+                                    <form className="last">
+                                        <Link to="/showcart"><button className="w3view-cart" type="submit" name="submit" value=""><i className="fa fa-cart-arrow-down" aria-hidden="true"></i></button></Link>
+                                    </form>
+                                </> : null
+                        }
 
                     </div>
                     <div className="clearfix"> </div>
@@ -84,11 +86,11 @@ function AdminHeader() {
                     </div>
                     <div className="w3l_search">
                         {/* <form action="#" method="post"> */}
-                            <input type="search" name="Search" placeholder="Search for a Product..." required="" onChange={(e) => setsterm(e.target.value)} />
-                            <button type="submit" className="btn btn-default search" aria-label="Left Align" onClick={onsearch}>
-                                <i className="fa fa-search" aria-hidden="true"> </i>
-                            </button>
-                            <div className="clearfix"></div>
+                        <input type="search" name="Search" placeholder="Search for a Product..." required="" onChange={(e) => setsterm(e.target.value)} />
+                        <button type="submit" className="btn btn-default search" aria-label="Left Align" onClick={onsearch}>
+                            <i className="fa fa-search" aria-hidden="true"> </i>
+                        </button>
+                        <div className="clearfix"></div>
                         {/* </form> */}
                     </div>
 
@@ -164,16 +166,16 @@ function AdminHeader() {
                                             <div className="multi-gd-img">
                                                 <ul className="multi-column-dropdown">
                                                     <h6>All Api</h6>
-                                                    <li><Link to="/3rdAppApi1">3rd App Api 1</Link></li>   
-                                                    <li><Link to="/3rdAppApi2">3rd App Api 2</Link></li>   
-                                                    <li><Link to="/3rdAppApi3">3rd App Api 3</Link></li>   
+                                                    <li><Link to="/3rdAppApi1">3rd App Api 1</Link></li>
+                                                    <li><Link to="/3rdAppApi2">3rd App Api 2</Link></li>
+                                                    <li><Link to="/3rdAppApi3">3rd App Api 3</Link></li>
                                                 </ul>
                                             </div>
 
 
                                         </div>
                                     </ul>
-                                </li> 
+                                </li>
                                 <li className="active"><Link to="/admincontactus">Contact-us</Link></li>
                             </ul>
                         </div>

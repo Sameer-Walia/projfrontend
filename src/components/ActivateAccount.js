@@ -3,16 +3,17 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
-function ActivateAccount() {
+function ActivateAccount()
+{
 
-    const[msg , setmsg] = useState()
+    const [msg, setmsg] = useState()
     const [params] = useSearchParams();
     const code = params.get("code")
     const navigate = useNavigate()
 
     useEffect(() => 
     {
-        if(code!=="")
+        if (code !== "")
         {
             activateuseraccount();
         }
@@ -22,9 +23,9 @@ function ActivateAccount() {
     {
         try 
         {
-            const apidata = {code}
-            const resp = await axios.put(`${process.env.REACT_APP_APIURL}/api/activateuseraccount` , apidata)
-          
+            const apidata = { code }
+            const resp = await axios.put(`${process.env.REACT_APP_APIURL}/api/activateuseraccount`, apidata)
+
             if (resp.data.statuscode === 1) 
             {
                 toast.success("Account Activated Successfully , please login now");
@@ -41,7 +42,7 @@ function ActivateAccount() {
         }
         catch (e) 
         {
-           toast.error("Error Occured " + e.message)
+            toast.error("Error Occured " + e.message)
         }
     }
 

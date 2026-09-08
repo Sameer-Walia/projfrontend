@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 
-function Categories() {
+function Categories()
+{
     const [catdata, setcatdata] = useState([])
 
     async function getallcat() 
@@ -11,7 +12,7 @@ function Categories() {
         try 
         {
             const resp = await axios.get(`${process.env.REACT_APP_APIURL}/api/getallcat`)
-          
+
             if (resp.data.statuscode === 1) 
             {
                 setcatdata(resp.data.categorydata)
@@ -27,18 +28,19 @@ function Categories() {
         }
         catch (e) 
         {
-           toast.error("Error Occured " + e.message)
+            toast.error("Error Occured " + e.message)
         }
     }
 
-    useEffect(() => {
+    useEffect(() =>
+    {
         getallcat();
     }, [])
 
-    useEffect(()=>
+    useEffect(() =>
     {
         document.title = "Products"
-    },[])
+    }, [])
 
     return (
         <>

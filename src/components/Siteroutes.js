@@ -84,11 +84,11 @@ function Siteroutes()
                 <Route path="/contactus" element={<ContactUs2 />}></Route>
                 <Route path="/admincontactus" element={<AdminContactUs />}></Route>
                 <Route path="/adminhome" element={<AdminHome />}></Route>
+                <Route path="/resetpassword" element={<ResetPassword />}></Route>
                 <Route path="/3rdAppApi1" element={<OthersAppApi1 />}></Route>
                 <Route path="/3rdAppApi2" element={<OthersAppApi2 />}></Route>
                 {/* <Route path="/3rdAppApi2" element={<OthersAppApi2b/>}></Route> */}
                 <Route path="/3rdAppApi3" element={<OthersAppApi3 />}></Route>
-                <Route path="/resetpassword" element={<ResetPassword />}></Route>
                 <Route path="/extra" element={<Extra />}></Route>
                 <Route path="/AiChatbox" element={<AIChatbox />}></Route>
             </Routes>

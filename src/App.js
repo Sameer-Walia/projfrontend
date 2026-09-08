@@ -8,32 +8,33 @@ import AdminHeader from "./components/AdminHeader";
 
 const userContext = createContext(null)
 
-function App() {
-  const[udata , setudata] = useState(null);
+function App()
+{
+  const [udata, setudata] = useState(null);
 
-  useEffect(()=>
+  useEffect(() =>
   {
-    if(sessionStorage.getItem("userdata")!==null)
+    if (sessionStorage.getItem("userdata") !== null)
     {
       setudata(JSON.parse(sessionStorage.getItem("userdata")));
     }
-  },[])
-  
+  }, [])
+
   return (
     <>
-        <userContext.Provider value={{udata, setudata}}>
-          {
-            udata===null?<Header/>
-            :udata.usertype==="admin"?<AdminHeader/>:
-            <Header/>
-          }
+      <userContext.Provider value={{udata, setudata}}>
+        {
+          udata === null ? <Header />
+            : udata.usertype === "admin" ? <AdminHeader /> :
+              <Header />
+        }
         {/* <Header/> */}
-        <Siteroutes/>
-        <Footer/>
-        </userContext.Provider>
-        <ToastContainer theme="colored"/>
+        <Siteroutes />
+        <Footer />
+      </userContext.Provider>
+      <ToastContainer theme="colored" />
     </>
   );
 }
 export default App;
-export{userContext}
+export { userContext }

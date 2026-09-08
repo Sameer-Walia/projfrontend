@@ -3,14 +3,15 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
-function UsersList() {
+function UsersList()
+{
 
-    const[membersdata , setmembersdata]=useState([]);
+    const [membersdata, setmembersdata] = useState([]);
     const [name, setname] = useState();
     const [phone, setphone] = useState();
     const [uname, setuname] = useState();
     const [userid, setuserid] = useState();
-    const[showoneuser , setshowoneuser] = useState(false)
+    const [showoneuser, setshowoneuser] = useState(false)
     const [loading, setloading] = useState(false);
 
     const navi = useNavigate()
@@ -21,17 +22,17 @@ function UsersList() {
         {
             // const resp = await axios.get(`${process.env.REACT_APP_APIURL}/api/getallusers` , {headers : {authorization:sessionStorage.getItem("jsontoken")}});
 
-            const resp = await axios.get(`${process.env.REACT_APP_APIURL}/api/getallusers` , {withCredentials:true});
-          
-            if(resp.data.statuscode===1)
+            const resp = await axios.get(`${process.env.REACT_APP_APIURL}/api/getallusers`, { withCredentials: true });
+
+            if (resp.data.statuscode === 1)
             {
                 setmembersdata(resp.data.usersdata)
             }
-            else if(resp.data.statuscode===0)
+            else if (resp.data.statuscode === 0)
             {
                 setmembersdata([]);
             }
-            else if(resp.data.statuscode===-5)
+            else if (resp.data.statuscode === -5)
             {
                 toast.error(resp.data.msg)
                 navi("/login")
@@ -41,36 +42,36 @@ function UsersList() {
                 toast.warn("Some Problem Occured")
             }
         }
-        catch(e)
+        catch (e)
         {
             toast.error("Error Occured " + e.message)
         }
     }
 
-    useEffect(()=>
+    useEffect(() =>
     {
-        document.title="Users-List"
-    },[])
-    
-    useEffect(()=>
+        document.title = "Users-List"
+    }, [])
+
+    useEffect(() =>
     {
         fetchUsers();
-    },[])
+    }, [])
 
     async function onmemdel(id)
     {
         const userresp = window.confirm("Are you sure to Delete")
 
-        if(userresp===true)
+        if (userresp === true)
         {
-            const resp = await axios.delete(`${process.env.REACT_APP_APIURL}/api/deluser/${id}` , {withCredentials:true})
-            
-            if(resp.data.statuscode===1)
+            const resp = await axios.delete(`${process.env.REACT_APP_APIURL}/api/deluser/${id}`, { withCredentials: true })
+
+            if (resp.data.statuscode === 1)
             {
                 toast.success("User Deleted Successfull")
                 fetchUsers()
             }
-            else if(resp.data.statuscode===0)
+            else if (resp.data.statuscode === 0)
             {
                 toast.error("User not Deleted")
             }
@@ -78,7 +79,7 @@ function UsersList() {
             {
                 toast.error("Some Problem Occured")
             }
-        }  
+        }
     }
 
     // async function onmemdel(id)
@@ -116,15 +117,15 @@ function UsersList() {
     {
         setshowoneuser(true)
         setuserid(id)
-        const resp = await axios.get(`${process.env.REACT_APP_APIURL}/api/fetchoneuser/${id}` , {withCredentials:true})
-        
-        if(resp.data.statuscode===1)
+        const resp = await axios.get(`${process.env.REACT_APP_APIURL}/api/fetchoneuser/${id}`, { withCredentials: true })
+
+        if (resp.data.statuscode === 1)
         {
             setname(resp.data.oneuserdata.pname)
             setphone(resp.data.oneuserdata.phone)
             setuname(resp.data.oneuserdata.username)
         }
-        else if(resp.data.statuscode===0)
+        else if (resp.data.statuscode === 0)
         {
             toast.error("User not Found")
         }
@@ -140,20 +141,20 @@ function UsersList() {
         setloading(true)
         try
         {
-            const data = {userid , name , phone , uname}
-            const resp = await axios.put(`${process.env.REACT_APP_APIURL}/api/updateoneuser`, data , {withCredentials:true})
-        
-            if(resp.data.statuscode===1)
+            const data = { userid, name, phone, uname }
+            const resp = await axios.put(`${process.env.REACT_APP_APIURL}/api/updateoneuser`, data, { withCredentials: true })
+
+            if (resp.data.statuscode === 1)
             {
                 toast.success("User Profile Updated ")
                 fetchUsers()
                 setshowoneuser(false)
             }
-            else if(resp.data.statuscode===0)
+            else if (resp.data.statuscode === 0)
             {
                 toast.error("User Profile Not Updated ")
             }
-            else if(resp.data.statuscode===-5)
+            else if (resp.data.statuscode === -5)
             {
                 toast.error(resp.data.msg)
                 navi("/login")
@@ -163,7 +164,7 @@ function UsersList() {
                 toast.error("Some Problem Occured")
             }
         }
-        catch(e)
+        catch (e)
         {
             toast.error("Error Occured " + e.message)
         }
@@ -171,7 +172,7 @@ function UsersList() {
         {
             setloading(false)
         }
-       
+
     }
 
     // async function updateoneuser(e)
@@ -215,7 +216,7 @@ function UsersList() {
     //         {
     //             toast.error("Some Problem Occured")
     //         }
-            
+
     //     }
     //     catch(e)
     //     {
@@ -242,62 +243,62 @@ function UsersList() {
             <div className="login">
                 <div className="container">
                     {
-                        membersdata.length>0?
-                        <>
-                            <h2>List Of Users</h2><br/>
-                            <table className="table table-striped timetable_sub">
-                                <tbody>
-                                    <tr>
-                                        <th>Name</th>
-                                        <th>Phone</th>
-                                        <th>Username</th>
-                                        <th>Update</th>
-                                        <th>Delete</th>
-                                    </tr>
-                                 </tbody>
-                            {
-                                membersdata.map((item , index)=>
-                                    <tr key={index}>
-                                        <td>{item.pname}</td>
-                                        <td>{item.phone}</td>
-                                        <td>{item.username}</td>
-                                        <td><button className="btn btn-primary" onClick={()=>fetchoneuserdetais(item._id)}>Update</button></td>
-                                        <td><button className="btn btn-danger" onClick={()=>onmemdel(item._id)}>Delete</button></td>
-                                    </tr>
-                                )
-                            }
-                           
-                            </table><br/><br/>
-                            {membersdata.length} members found
-                        </>:<h2>No User Found</h2>
+                        membersdata.length > 0 ?
+                            <>
+                                <h2>List Of Users</h2><br />
+                                <table className="table table-striped timetable_sub">
+                                    <tbody>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Phone</th>
+                                            <th>Username</th>
+                                            <th>Update</th>
+                                            <th>Delete</th>
+                                        </tr>
+                                    </tbody>
+                                    {
+                                        membersdata.map((item, index) =>
+                                            <tr key={index}>
+                                                <td>{item.pname}</td>
+                                                <td>{item.phone}</td>
+                                                <td>{item.username}</td>
+                                                <td><button className="btn btn-primary" onClick={() => fetchoneuserdetais(item._id)}>Update</button></td>
+                                                <td><button className="btn btn-danger" onClick={() => onmemdel(item._id)}>Delete</button></td>
+                                            </tr>
+                                        )
+                                    }
+
+                                </table><br /><br />
+                                {membersdata.length} members found
+                            </> : <h2>No User Found</h2>
                     }
                 </div>
             </div>
             {
-                showoneuser===true?
-                <div className="login">
-                    <div className="container">
-                        <h2>Update User</h2>
-                        <div className="login-form-grids">
-                        <form name="form1" onSubmit={updateoneuser}>
-                            <input type="text" name="pname" placeholder="First Name..." value={name} required minLength="3" onChange={(e) => setname(e.target.value)} /><br/>
+                showoneuser === true ?
+                    <div className="login">
+                        <div className="container">
+                            <h2>Update User</h2>
+                            <div className="login-form-grids">
+                                <form name="form1" onSubmit={updateoneuser}>
+                                    <input type="text" name="pname" placeholder="First Name..." value={name} required minLength="3" onChange={(e) => setname(e.target.value)} /><br />
 
-                            <input type="tel" name="phone" placeholder="Phone..." value={phone} required minLength="10" maxLength="10" onChange={(e) => setphone(e.target.value)} /><br/>
+                                    <input type="tel" name="phone" placeholder="Phone..." value={phone} required minLength="10" maxLength="10" onChange={(e) => setphone(e.target.value)} /><br />
 
-                            <input type="email" name="un" placeholder="Email Address(Username)" value={uname + " (ask admin to change)"} required onChange={(e) => setuname(e.target.value)} readOnly disabled/>
+                                    <input type="email" name="un" placeholder="Email Address(Username)" value={uname + " (ask admin to change)"} required onChange={(e) => setuname(e.target.value)} readOnly disabled />
 
-                            {
-                                loading? 
-                                <div className="loader-container">
-                                    <img src="images/loader.gif" alt="loader" className="loader" />
-                                </div>:<input type="submit" name="btn" value="Update User" />
-                            }
-                        </form>
-                    </div>
-                    </div>
-                </div>:null
-            }<br/><br/>
-            
+                                    {
+                                        loading ?
+                                            <div className="loader-container">
+                                                <img src="images/loader.gif" alt="loader" className="loader" />
+                                            </div> : <input type="submit" name="btn" value="Update User" />
+                                    }
+                                </form>
+                            </div>
+                        </div>
+                    </div> : null
+            }<br /><br />
+
 
         </>
     )
